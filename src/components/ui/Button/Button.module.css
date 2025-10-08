@@ -1,0 +1,48 @@
+.Button {
+  border-radius: 10px;
+  border: none;
+
+  text-align: center;
+  height: 40px;
+  min-width: 140px;
+  padding: 5px;
+
+  font-size: large;
+
+  box-shadow: 2px 2px 4px gray;
+  background-color: rgb(248, 106, 106);
+  color: bisque;
+
+}
+
+.Button:hover {
+  cursor: pointer;
+}
+
+.Button .text {
+  transition: transform 0.2s ease-in-out;
+  transition: color 0.2s ease-in-out;
+}
+.Button:active .text {
+  animation: colorChange 1s infinite alternate !important;
+}
+.Button:hover .text {
+  animation: scaleUp 0.2s forwards;
+}
+
+
+@keyframes colorChange {
+  100% {
+    color: rgb(138, 182, 155);
+  }
+}
+
+@keyframes scaleUp {
+  75% {
+    color: rgb(202, 207, 255);
+  }
+  100% {
+    font-size: larger;
+    color: rgb(252, 194, 132);
+  }
+}

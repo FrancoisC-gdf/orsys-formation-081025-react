@@ -1,11 +1,15 @@
 import React from "react";
-import "./Button.css";
+import btnStyle from "./Button.module.css";
 
-const Button = (props) => {
-  console.trace(JSON.stringify(props));
+const Button = ({ children, style, bgColor, value, type = "button" }) => {
   return (
-    <button className="Button" data-testid="Button">
-      {props.value}
+    <button
+      className={btnStyle.Button}
+      style={{ ...style, backgroundColor: bgColor }}
+      data-testid="Button"
+      type={type}
+    >
+      {children ?? value}
     </button>
   );
 };
