@@ -1,8 +1,14 @@
 import "./App.css";
-import Button from "../ui/Button/Button.jsx";
+import Button from "../ui/Button/Button.js";
 import btnStyle from "../ui/Button/Button.module.css";
 
 const App = () => {
+  
+  const onClick = (event) => {
+    console.log(event.nativeEvent);
+    console.log(`Alt key: ${event.altKey}`);
+  };
+
   return (
     <>
       <div>Hi</div>
@@ -18,6 +24,7 @@ const App = () => {
           bgColor="rgb(138, 182, 155)"
           style={{ textAlign: "left", backgroundColor: "cyan" }}
           type="reset"
+          onClickAction={onClick}
         >
           <span className={btnStyle.text}>Bouton 1</span>
         </Button>
