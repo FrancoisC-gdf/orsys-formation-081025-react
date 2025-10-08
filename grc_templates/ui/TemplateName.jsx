@@ -3,9 +3,9 @@ import './TemplateName.css'
 
 const TemplateName = (props) => {
   return (
-    <div className="TemplateName" data-testid="TemplateName">
+    <button className="TemplateName" data-testid="TemplateName">
       TemplateName Component
-    </div>
+    </button>
   )
 };
 
