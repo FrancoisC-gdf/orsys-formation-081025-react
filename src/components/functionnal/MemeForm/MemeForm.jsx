@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import style from "./MemeForm.module.css";
 import Button from "../../ui/Button/Button";
 
-const MemeForm = ({ meme, onMemeChange }) => {
-  const [current, setCurrent] = useState(meme);
+const MemeForm = ({ current, setCurrent, images }) => {
 
   const onFormInputChange = (evt) => {
     const newState = { ...current };
@@ -21,10 +20,6 @@ const MemeForm = ({ meme, onMemeChange }) => {
     setCurrent(newState);
   };
 
-  useEffect(() => {
-    onMemeChange(current);
-  }, [current]);
-
   return (
     <div className={style.MemeForm}>
       <form
@@ -41,17 +36,21 @@ const MemeForm = ({ meme, onMemeChange }) => {
           name="titre"
           id="titre"
           value={current.titre}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <hr />
-        <label htmlFor="image">
+        <label htmlFor="imageId">
           <h2>Image</h2>
         </label>
         <br />
-        <select name="image" id="image">
-          <option value="-1">No image</option>
+        <select name="imageId" id="imageId" value={current.imageId} onChange={onFormInputChange}>
+          {images &&
+            images.map((img, i) => (
+              <option key={`option ${i}`} value={img.id}>
+                {img.name}
+              </option>
+            ))}
+          {!images && <option value="-1">No image</option>}
         </select>
         <hr />
         <label htmlFor="text">
@@ -63,9 +62,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="text"
           type="text"
           value={current.text}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <br />
         <label htmlFor="x">
@@ -77,9 +74,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="x"
           type="number"
           value={current.x}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <label htmlFor="y">
           <h2 style={{ display: "inline" }}>y :</h2>
@@ -90,9 +85,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="y"
           type="number"
           value={current.y}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <hr />
         <br />
@@ -105,9 +98,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="color"
           type="color"
           value={current.color}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <br />
         <label htmlFor="fontSize">
@@ -120,9 +111,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           type="number"
           min="0"
           value={current.fontSize}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         px
         <br />
@@ -138,9 +127,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           step="100"
           max="900"
           value={current.fontWeight}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <br />
         <input
@@ -148,9 +135,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="underline"
           type="checkbox"
           checked={current.underline}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         &nbsp;
         <label htmlFor="underline">
@@ -166,9 +151,7 @@ const MemeForm = ({ meme, onMemeChange }) => {
           id="italic"
           type="checkbox"
           checked={current.italic}
-          onChange={(evt) => {
-            onFormInputChange(evt);
-          }}
+          onChange={onFormInputChange}
         />
         <hr />
         <br />
