@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "genui": "npx generate-react-cli c --type=uicmp",
-    "genlayout": "npx generate-react-cli c --type=layoutcmp"
+    "genlayout": "npx generate-react-cli c --type=layoutcmp",
+    "json": "json-server -p 5629 db/db.json"
   },
   "dependencies": {
     "json-server": "^1.0.0-beta.3",
