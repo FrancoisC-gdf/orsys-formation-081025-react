@@ -1,0 +1,7 @@
+.FlexVGrow1{
+    display: flex;
+    max-height: 85vh;
+}
+.FlexVGrow1>*:nth-child(1){
+    flex-grow: 1;
+}
