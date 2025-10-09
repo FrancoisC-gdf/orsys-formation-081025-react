@@ -1,7 +1,7 @@
 {
   "usesTypeScript": false,
   "usesStyledComponents": false,
-  "usesCssModule": false,
+  "usesCssModule": true,
   "cssPreprocessor": "css",
   "testLibrary": "Testing Library",
   "component": {
@@ -20,6 +20,18 @@
       "withLazy": true,
       "customTemplates": {
         "component": "grc_templates/ui/TemplateName.jsx"
+      }
+    },
+    "layoutcmp": {
+      "path": "src/components/layout",
+      "withStyle": true,
+      "withTest": true,
+      "withStory": true,
+      "withLazy": true,
+      "customTemplates": {
+        "component": "grc_templates/layout/TemplateName.tsx",
+        "test": "grc_templates/layout/TemplateName.test.tsx",
+        "story": "grc_templates/layout/TemplateName.stories.tsx"
       }
     }
   }
