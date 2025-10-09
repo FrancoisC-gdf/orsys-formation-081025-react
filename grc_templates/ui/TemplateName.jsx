@@ -1,11 +1,11 @@
 import React from 'react';
-import './TemplateName.css'
+import style from './TemplateName.module.css'
 
 const TemplateName = (props) => {
   return (
-    <button className="TemplateName" data-testid="TemplateName">
+    <div className={style.TemplateName} data-testid="TemplateName">
       TemplateName Component
-    </button>
+    </div>
   )
 };
 
