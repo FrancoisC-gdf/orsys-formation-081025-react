@@ -1,51 +1,33 @@
 import "./App.css";
-import Button from "../ui/Button/Button.js";
-import { useState, useEffect } from "react";
+import FlexHGrow3 from "../layout/FlexHGrow3/FlexHGrow3.js";
+import FlexVGrow1 from "../layout/FlexVGrow1/FlexVGrow1.js";
+import Header from "../ui/Header/Header.jsx";
+import NavBar from "../ui/NavBar/NavBar.jsx";
+import Footer from "../ui/Footer/Footer.jsx";
+import {type MemeInterface, MemeSVGViewer, emptyMeme} from "orsys-tjs-meme";
+import MemeForm from "../functionnal/MemeForm/MemeForm.jsx";
+import { useEffect, useState } from "react";
 
 const App = () => {
-  const [cmpt, setCmpt] = useState(-1);
+  const [meme, setMeme] = useState<MemeInterface>(emptyMeme);
 
   useEffect(() => {
-    console.log(`useEffect []: ${cmpt}`);
-    setCmpt(0);
-  }, []);
-
-  useEffect(() => {
-    console.log(`useEffect any 1`);
-  });
-  useEffect(() => {
-    if (cmpt) {
-      console.log(`useEffect cmpt: ${cmpt}`);
-    }
-  }, [cmpt]);
-
-  useEffect(() => {
-    console.log(`useEffect any 2`);
-  });
+    console.log(`meme: ${JSON.stringify(meme)}`);
+  }, [meme]);
 
   return (
-    <div>
-      <div style={{ textAlign: "center" }}>Valeur du count: {cmpt}</div>
-      <Button
-        clickAction={() => {
-          setCmpt(cmpt + 1);
-          console.log(cmpt);
-        }}
-      >
-        <span>
-        +1
-        </span>
-      </Button>
-      <Button
-        bgColor="rgb(138, 182, 155)"
-        clickAction={() => {
-          setCmpt(cmpt - 1);
-          console.log(cmpt);
-        }}
-      >
-        -1
-      </Button>
-    </div>
+    <FlexHGrow3>
+      <Header/>
+      <NavBar/>
+      <FlexVGrow1>
+        <MemeSVGViewer basePath="" image={undefined} meme={meme}/>
+        <MemeForm meme={meme}
+          onMemeChange={(newMeme: MemeInterface) => {
+            setMeme(newMeme);
+          }}/>
+      </FlexVGrow1>
+      <Footer/>
+    </FlexHGrow3>
   );
 };
 
