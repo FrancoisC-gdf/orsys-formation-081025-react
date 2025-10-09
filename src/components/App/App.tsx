@@ -32,7 +32,9 @@ const App = () => {
           console.log(cmpt);
         }}
       >
+        <span>
         +1
+        </span>
       </Button>
       <Button
         bgColor="rgb(138, 182, 155)"
