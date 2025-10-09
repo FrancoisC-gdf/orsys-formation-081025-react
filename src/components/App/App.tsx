@@ -1,42 +1,49 @@
 import "./App.css";
 import Button from "../ui/Button/Button.js";
-import btnStyle from "../ui/Button/Button.module.css";
+import { useState, useEffect } from "react";
 
 const App = () => {
-  const onClick = (event) => {
-    console.log(event.nativeEvent);
-    console.log(`Alt key: ${event.altKey}`);
-  };
+  const [cmpt, setCmpt] = useState(-1);
+
+  useEffect(() => {
+    console.log(`useEffect []: ${cmpt}`);
+    setCmpt(0);
+  }, []);
+
+  useEffect(() => {
+    console.log(`useEffect any 1`);
+  });
+  useEffect(() => {
+    if (cmpt) {
+      console.log(`useEffect cmpt: ${cmpt}`);
+    }
+  }, [cmpt]);
+
+  useEffect(() => {
+    console.log(`useEffect any 2`);
+  });
 
   return (
-    <>
-      <div>Hi</div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "flex-start",
-          columnGap: "10px",
+    <div>
+      <div style={{ textAlign: "center" }}>Valeur du count: {cmpt}</div>
+      <Button
+        clickAction={() => {
+          setCmpt(cmpt + 1);
+          console.log(cmpt);
         }}
       >
-        <Button
-          value="Bouton 1"
-          bgColor="rgb(138, 182, 155)"
-          style={{ textAlign: "left", backgroundColor: "cyan" }}
-          type="reset"
-          onClickAction={onClick}
-        >
-          <span className={btnStyle.text}>Bouton 1</span>
-        </Button>
-        <Button
-          clickAction={(str) => {
-            console.log(str);
-          }}
-        >
-          Bouton 2
-        </Button>
-        <Button value="Bouton 3"></Button>
-      </div>
-    </>
+        +1
+      </Button>
+      <Button
+        bgColor="rgb(138, 182, 155)"
+        clickAction={() => {
+          setCmpt(cmpt - 1);
+          console.log(cmpt);
+        }}
+      >
+        -1
+      </Button>
+    </div>
   );
 };
 
