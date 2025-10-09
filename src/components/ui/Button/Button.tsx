@@ -31,18 +31,16 @@ const Button: React.FC<IButtonProps> = ({
   clickAction,
 }: ButtonProps) => {
 
-  const [buttonClass, setButtonClass] = useState(btnStyle.Button);
   const [clicked, setClicked] = useState(false);
 
   useEffect(() => {
     setTimeout(() => (setClicked(false)), 500);
   }, [clicked]);
 
-  const onClick = (event) => {
+  const onClick = () => {
     if (clickAction) {
       clickAction("on ma cliqué dessus");
     }
-    setButtonClass(`${btnStyle.Button} ${btnStyle.danger}`);
     setClicked(true);
   };
 

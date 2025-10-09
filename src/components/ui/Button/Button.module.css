@@ -13,21 +13,21 @@
   box-shadow: 2px 2px 4px gray;
   background-color: rgb(248, 106, 106);
   color: bisque;
+
+  transition: transform 0.2s ease-in-out;
 }
 
 .Button:hover {
   cursor: pointer;
+  animation: scaleUp 0.2s forwards;
 }
 
-.Button .text {
+.Button > * {
   transition: transform 0.2s ease-in-out;
   transition: color 0.2s ease-in-out;
 }
-.Button:active .text {
+.Button:active > * {
   animation: colorChange 1s infinite alternate !important;
-}
-.Button:hover .text {
-  animation: scaleUp 0.2s forwards;
 }
 
 .danger {
@@ -49,7 +49,7 @@
     color: rgb(202, 207, 255);
   }
   100% {
-    font-size: larger;
+    font-size: x-large;
     color: rgb(252, 194, 132);
   }
 }
