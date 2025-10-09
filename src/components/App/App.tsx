@@ -3,7 +3,6 @@ import Button from "../ui/Button/Button.js";
 import btnStyle from "../ui/Button/Button.module.css";
 
 const App = () => {
-  
   const onClick = (event) => {
     console.log(event.nativeEvent);
     console.log(`Alt key: ${event.altKey}`);
@@ -28,7 +27,13 @@ const App = () => {
         >
           <span className={btnStyle.text}>Bouton 1</span>
         </Button>
-        <Button>Bouton 2</Button>
+        <Button
+          clickAction={(str) => {
+            console.log(str);
+          }}
+        >
+          Bouton 2
+        </Button>
         <Button value="Bouton 3"></Button>
       </div>
     </>

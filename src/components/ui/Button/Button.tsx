@@ -8,6 +8,7 @@ type ButtonProps = {
   type?: "button" | "reset" | "submit";
   children?: string | React.ReactElement | Array<string | React.ReactElement>;
   onClickAction?: (event) => void;
+  clickAction?: (str: string) => void;
 };
 
 interface IButtonProps {
@@ -17,6 +18,7 @@ interface IButtonProps {
   type?: "button" | "reset" | "submit";
   children?: string | React.ReactElement | Array<string | React.ReactElement>;
   onClickAction?: (event) => void;
+  clickAction?: (str: string) => void;
 }
 
 const Button: React.FC<IButtonProps> = ({
@@ -25,8 +27,15 @@ const Button: React.FC<IButtonProps> = ({
   bgColor,
   value,
   type = "button",
-  onClickAction
+  onClickAction,
+  clickAction,
 }: ButtonProps) => {
+
+  const onClick = (event) => {
+    if (clickAction) {
+      clickAction("on ma cliqué dessus");
+    }
+  };
 
   return (
     <button
@@ -34,7 +43,7 @@ const Button: React.FC<IButtonProps> = ({
       style={{ ...style, backgroundColor: bgColor }}
       data-testid="Button"
       type={type}
-      onClick={onClickAction}
+      onClick={onClickAction ?? onClick}
     >
       {children ?? value}
     </button>
