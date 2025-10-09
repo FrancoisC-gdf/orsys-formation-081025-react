@@ -1,0 +1,15 @@
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: 1rem;
+  background: linear-gradient(to right, #f0f4f8, #d9e2ec);
+  border-bottom: 2px solid #ccc;
+  box-shadow: 10px 2px 2px 4px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  font-style: italic;
+  color: rgb(34, 156, 194);
+}
