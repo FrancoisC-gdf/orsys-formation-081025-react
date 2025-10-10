@@ -19,8 +19,6 @@ const MemeForm = (props) => {
         dispatch(action);
       }}
       saveMeme={(newMeme) => {
-        // const action = update(newMeme);
-        // const action = { type: "current/save", payload: newMeme };
         dispatch(saveMeme(newMeme));
       }}
     />

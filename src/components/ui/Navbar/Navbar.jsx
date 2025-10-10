@@ -10,22 +10,11 @@ const Navbar = (props) => {
     <div className={style.Navbar} data-testid="Navbar">
       <NavB bg="primary" data-bs-theme="dark">
         <Container>
-          <Link to="/" className="navbar-brand">
-            Navbar
-          </Link>
+          <Link to="/" className="navbar-brand">Navbar</Link>
           <Nav className="me-auto">
-            <Link className="nav-link" to={"/"}>
-              Home
-            </Link>
-            <Link className="nav-link" to="/">
-              Nouveau...
-            </Link>
-            <Link className="nav-link" to="/">
-              Thumbnail
-            </Link>
-            <Link className="nav-link" to="/">
-              Edit meme ID:2
-            </Link>
+            <Link className="nav-link" to={"/"}>Home</Link>
+            <Link className="nav-link" to="/Editor">Nouveau...</Link>
+            <Link className="nav-link" to="/Editor/2">Edit meme ID:2</Link>
           </Nav>
         </Container>
       </NavB>

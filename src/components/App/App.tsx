@@ -4,8 +4,9 @@ import FlexVGrow1 from "../layout/FlexVGrow1/FlexVGrow1.js";
 import Header from "../ui/Header/Header.jsx";
 import NavBar from "../ui/NavBar/NavBar.jsx";
 import Footer from "../ui/Footer/Footer.jsx";
-import MemeForm from "../functionnal/MemeForm/MemeForm.store";
-import MemeSVGViewer from "../ui/MemeSVGViewer/MemeSVGViewer.store";
+import { Route, Routes } from "react-router";
+import Home from "../../pages/Home.js";
+import Editor from "../../pages/Editor.js";
 
 const App = () => {
   return (
@@ -13,8 +14,11 @@ const App = () => {
       <Header />
       <NavBar />
       <FlexVGrow1>
-        <MemeSVGViewer />
-        <MemeForm />
+        <Routes>
+          <Route path="/" Component={Home}/>
+          <Route path="/Editor" Component={Editor}/>
+          <Route path="/Editor/:id" Component={Editor}/>
+        </Routes>
       </FlexVGrow1>
       <Footer />
     </FlexHGrow3>

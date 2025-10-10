@@ -22,7 +22,6 @@ export const saveMeme = createAsyncThunk(
   "current/save",
   async (meme: MemeInterface) => {
     try {
-      console.log("createAsyncThunk current/save");
       const url = meme.id
         ? `${API_SERVER_URL}/${API_SERVER_MEMES}/${meme.id}`
         : `${API_SERVER_URL}/${API_SERVER_MEMES}`;

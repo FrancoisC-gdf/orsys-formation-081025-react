@@ -26,9 +26,13 @@ const MemeForm = ({ images, meme, setMeme, saveMeme }) => {
   return (
     <div className={style.MemeForm}>
       <form
-        onSubmit={(evt) => {
+        onSubmit={async (evt) => {
           evt.preventDefault();
-          saveMeme(meme);
+          try {
+            await saveMeme(meme);
+          } catch (err) {
+            console.error("Save failed:", err);
+          }
         }}
       >
         <label htmlFor="titre">
