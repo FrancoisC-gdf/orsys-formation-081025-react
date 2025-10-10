@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from "react";
 import style from "./MemeForm.module.css";
 import Button from "../../ui/Button/Button";
+import { emptyMeme } from "orsys-tjs-meme";
+import store from "../../../store/store";
+import { saveMeme } from "../../../services/fetch";
 
-const MemeForm = ({ current, setCurrent, images }) => {
-
-  const onFormInputChange = (evt) => {
-    const newState = { ...current };
-    switch (evt.target.type) {
+const MemeForm = ({ images, meme, setMeme, saveMeme }) => {
+  const onFormInputChange = (evt, type) => {
+    const newState = { ...meme };
+    const realType = type ?? evt.target.type;
+    switch (realType) {
       case "number":
         newState[evt.target.name] = parseInt(evt.target.value);
         break;
@@ -17,7 +20,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
         newState[evt.target.name] = evt.target.value;
         break;
     }
-    setCurrent(newState);
+    setMeme(newState);
   };
 
   return (
@@ -25,7 +28,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
       <form
         onSubmit={(evt) => {
           evt.preventDefault();
-          onMemeChange(current);
+          saveMeme(meme);
         }}
       >
         <label htmlFor="titre">
@@ -35,7 +38,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
         <input
           name="titre"
           id="titre"
-          value={current.titre}
+          value={meme.titre}
           onChange={onFormInputChange}
         />
         <hr />
@@ -43,7 +46,12 @@ const MemeForm = ({ current, setCurrent, images }) => {
           <h2>Image</h2>
         </label>
         <br />
-        <select name="imageId" id="imageId" value={current.imageId} onChange={onFormInputChange}>
+        <select
+          name="imageId"
+          id="imageId"
+          value={meme.imageId}
+          onChange={(evt) => onFormInputChange(evt, "number")}
+        >
           {images &&
             images.map((img, i) => (
               <option key={`option ${i}`} value={img.id}>
@@ -61,7 +69,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
           name="text"
           id="text"
           type="text"
-          value={current.text}
+          value={meme.text}
           onChange={onFormInputChange}
         />
         <br />
@@ -73,7 +81,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
           name="x"
           id="x"
           type="number"
-          value={current.x}
+          value={meme.x}
           onChange={onFormInputChange}
         />
         <label htmlFor="y">
@@ -84,7 +92,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
           name="y"
           id="y"
           type="number"
-          value={current.y}
+          value={meme.y}
           onChange={onFormInputChange}
         />
         <hr />
@@ -97,7 +105,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
           name="color"
           id="color"
           type="color"
-          value={current.color}
+          value={meme.color}
           onChange={onFormInputChange}
         />
         <br />
@@ -110,8 +118,8 @@ const MemeForm = ({ current, setCurrent, images }) => {
           id="fontSize"
           type="number"
           min="0"
-          value={current.fontSize}
-          onChange={onFormInputChange}
+          value={meme.fontSize}
+          onChange={(evt) => onFormInputChange(evt, "number")}
         />
         px
         <br />
@@ -126,15 +134,15 @@ const MemeForm = ({ current, setCurrent, images }) => {
           min="100"
           step="100"
           max="900"
-          value={current.fontWeight}
-          onChange={onFormInputChange}
+          value={meme.fontWeight}
+          onChange={(evt) => onFormInputChange(evt, "any")}
         />
         <br />
         <input
           name="underline"
           id="underline"
           type="checkbox"
-          checked={current.underline}
+          checked={meme.underline}
           onChange={onFormInputChange}
         />
         &nbsp;
@@ -150,7 +158,7 @@ const MemeForm = ({ current, setCurrent, images }) => {
           name="italic"
           id="italic"
           type="checkbox"
-          checked={current.italic}
+          checked={meme.italic}
           onChange={onFormInputChange}
         />
         <hr />
