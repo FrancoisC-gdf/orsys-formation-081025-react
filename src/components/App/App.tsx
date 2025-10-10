@@ -7,6 +7,7 @@ import Footer from "../ui/Footer/Footer.jsx";
 import { Route, Routes } from "react-router";
 import Home from "../../pages/Home.js";
 import Editor from "../../pages/Editor.js";
+import Thumbnail from "../../pages/Thumbnail.js";
 
 const App = () => {
   return (
@@ -16,6 +17,7 @@ const App = () => {
       <FlexVGrow1>
         <Routes>
           <Route path="/" Component={Home}/>
+          <Route path="/Thumbnail" Component={Thumbnail}/>
           <Route path="/Editor" Component={Editor}/>
           <Route path="/Editor/:id" Component={Editor}/>
         </Routes>

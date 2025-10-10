@@ -13,6 +13,7 @@ const Navbar = (props) => {
           <Link to="/" className="navbar-brand">Navbar</Link>
           <Nav className="me-auto">
             <Link className="nav-link" to={"/"}>Home</Link>
+            <Link className="nav-link" to="/Thumbnail">Thumbnail</Link>
             <Link className="nav-link" to="/Editor">Nouveau...</Link>
             <Link className="nav-link" to="/Editor/2">Edit meme ID:2</Link>
           </Nav>
